@@ -1,0 +1,25 @@
+{
+  "Train": 3527,
+  "Test": 883,
+  "TestLeavers": 125,
+  "TestPrevalence": 0.14156285390713477,
+  "Threshold": 0.5,
+  "SelectedModel": "Random Forest",
+  "UniqueGroups": 1479,
+  "RepeatedProfiles": 4401,
+  "Features": [
+    "BusinessTravel",
+    "Department",
+    "DistanceFromHome",
+    "JobLevel",
+    "JobRole",
+    "MonthlyIncome",
+    "NumCompaniesWorked",
+    "StockOptionLevel",
+    "TotalWorkingYears",
+    "YearsAtCompany",
+    "YearsWithCurrManager",
+    "YearsSinceLastPromotion"
+  ],
+  "Seed": 42
+}

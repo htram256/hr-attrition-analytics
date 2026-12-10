@@ -1,0 +1,92 @@
+{
+  "general_data.csv": {
+    "rows": 4410,
+    "missing": {
+      "Age": 0,
+      "Attrition": 0,
+      "BusinessTravel": 0,
+      "Department": 0,
+      "DistanceFromHome": 0,
+      "Education": 0,
+      "EducationField": 0,
+      "EmployeeCount": 0,
+      "EmployeeID": 0,
+      "Gender": 0,
+      "JobLevel": 0,
+      "JobRole": 0,
+      "MaritalStatus": 0,
+      "MonthlyIncome": 0,
+      "NumCompaniesWorked": 19,
+      "Over18": 0,
+      "PercentSalaryHike": 0,
+      "StandardHours": 0,
+      "StockOptionLevel": 0,
+      "TotalWorkingYears": 9,
+      "TrainingTimesLastYear": 0,
+      "YearsAtCompany": 0,
+      "YearsSinceLastPromotion": 0,
+      "YearsWithCurrManager": 0
+    }
+  },
+  "employee_survey_data.csv": {
+    "rows": 4410,
+    "missing": {
+      "EmployeeID": 0,
+      "EnvironmentSatisfaction": 25,
+      "JobSatisfaction": 20,
+      "WorkLifeBalance": 38
+    }
+  },
+  "manager_survey_data.csv": {
+    "rows": 4410,
+    "missing": {
+      "EmployeeID": 0,
+      "JobInvolvement": 0,
+      "PerformanceRating": 0
+    }
+  },
+  "in_time.csv": {
+    "rows": 4410,
+    "date_columns": 261,
+    "first_date": "2015-01-01",
+    "last_date": "2015-12-31",
+    "nonempty": 1041930
+  },
+  "out_time.csv": {
+    "rows": 4410,
+    "date_columns": 261,
+    "first_date": "2015-01-01",
+    "last_date": "2015-12-31",
+    "nonempty": 1041930
+  },
+  "attendance": {
+    "any_punch": 1041930,
+    "valid_pairs": 1041930,
+    "unpaired": 0,
+    "rejected_with_both": 0
+  },
+  "dictionary": {
+    "rows": 52,
+    "dictionary_only": [
+      "EmployeeNumber",
+      "RelationshipSatisfaction"
+    ],
+    "csv_only": [
+      "EmployeeID"
+    ]
+  },
+  "source": "SQL Server dbo.EmployeeAnalysis",
+  "sha256": {
+    "data_dictionary.xlsx": "9ff3b829fc37fc191dc2a3bfc24d4d176825e11637c77caccb39d1e111e565c5",
+    "employee_survey_data.csv": "977dd83c8c96d116d5e330015dd15f01e41659bf6f64ea4beb9e340bad303ccb",
+    "general_data.csv": "24cda1ad8364b860744bc87674bcd052fe3349a21aa2926a7232792f6688ea6e",
+    "in_time.csv": "d14c8b33188a42aabb0355469df0a23b081a7043e7d4cec8b2d7d2157648c9d8",
+    "manager_survey_data.csv": "bcc7f475987560a3a2a756fc6460ee7e1f933467f74819267baf40bf44d5be38",
+    "out_time.csv": "7170702fa1583f93b476d975f3c22de0c87e79a928218eade14b984d0e134948"
+  },
+  "constants": [
+    "EmployeeCount",
+    "Over18",
+    "StandardHours"
+  ]
+}
