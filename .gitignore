@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+.hr_deps/
+.env
+**/.pbi/
+*.bak
