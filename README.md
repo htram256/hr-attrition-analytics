@@ -1,135 +1,146 @@
-# 👥 HR Analytics — Employee Attrition
+# HR Analytics — Employee Attrition & Retention
 
 **English** | [Tiếng Việt](README.vi.md)
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![SQL Server](https://img.shields.io/badge/SQL%20Server-CC2927?style=for-the-badge)
-![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)
-![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
+![SQL Server](https://img.shields.io/badge/SQL%20Server-CC2927?style=flat-square) ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat-square) ![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?style=flat-square) ![Machine Learning](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square)
 
-## 🎯 Project overview
+## Table of contents
+- [1. Project overview](#1-project-overview)
+- [2. Business problem](#2-business-problem)
+- [3. Tools and data](#3-tools-and-data)
+- [4. Data preparation](#4-data-preparation)
+- [5. Dashboard and business insights](#5-dashboard-and-business-insights)
+- [6. Predictive analytics](#6-predictive-analytics)
+- [7. Repository and reproduction](#7-repository-and-reproduction)
+- [8. Conclusion](#8-conclusion)
 
-An HR analytics case study exploring employee attrition, workforce segmentation and retention planning. The project combines SQL Server data integration, Python analysis and an interactive Power BI report to answer three business questions:
+---
 
-- Which workforce segments show elevated attrition rates?
-- Which groups should HR investigate first, considering both rate and volume?
-- How can retention scenarios and predictive evaluation support decision-making?
+## 1. Project overview
 
-| Employee profiles | Recorded exits | Sample attrition rate | No recorded exit |
-|:---:|:---:|:---:|:---:|
+An end-to-end HR analytics case study integrating employee, survey and attendance records to understand attrition and identify retention priorities. SQL Server and Python support the analysis; Power BI presents the findings and explores retention scenarios.
+
+| Employee profiles | Recorded exits | Attrition rate | No recorded exit |
+| :---: | :---: | :---: | :---: |
 | **4,410** | **711** | **16.12%** | **3,699** |
 
-## 📂 Dataset
+**Report:** [Power BI (.pbix)](power-bi/HR_final.pbix) · [PDF](power-bi/HR_final.pdf)
 
-| Source | Description |
-|---|---|
-| general_data.csv | Employee demographics, job characteristics and attrition |
-| employee_survey_data.csv | Job and environment satisfaction, work-life balance |
-| manager_survey_data.csv | Job involvement and performance rating |
-| in_time.csv.gz / out_time.csv.gz | Clock-in and clock-out records |
-| data_dictionary.xlsx | Data dictionary |
+![Workforce overview](screenshots/01-workforce-overview.png)
 
-The attendance files have 261 date columns in 2015. The data audit records **1,041,930 valid clock-in/out pairs**. The attendance CSVs are compressed losslessly in the repository; extract them to their original CSV names before running the scripts.
+## 2. Business problem
 
-## 🛠️ Tools & analytical approach
+Employee turnover can disrupt operations and create recruitment and training costs. The case study focuses on three management questions:
+
+- Which workforce characteristics and working conditions are associated with attrition?
+- Which employee segments deserve priority when considering both exit rates and exit counts?
+- How can retention initiatives and hypothetical costs be evaluated, with predictive modelling as supporting evidence?
+
+## 3. Tools and data
 
 | Tool | Application |
-|---|---|
-| SQL Server | Integrate source tables by EmployeeID using dbo.EmployeeAnalysis and analytical queries |
-| Python / Pandas | Normalize source records, validate the SQL output, investigate attrition and export results |
-| Power BI / DAX | Interactive KPI reporting, cohort comparisons and retention what-if scenarios |
-| scikit-learn | Compare four classification models and evaluate performance |
+| --- | --- |
+| SQL Server | Integration view, joins and analytical queries |
+| Python / Pandas | Cleaning, validation, exploratory analysis and result exports |
+| Power BI / DAX | KPI reporting, segmentation, interactive filters and what-if scenarios |
+| scikit-learn | Classification, grouped validation and model comparison |
 
-Source checks and missing values are documented in [data_audit.json](results/data_audit.json). The analysis is retrospective and does not establish causal effects.
+### Dataset
 
-## 📊 Power BI dashboard
+| Source | Content |
+| --- | --- |
+| general_data.csv | Employee demographics, job attributes and attrition label |
+| employee_survey_data.csv | Job and environment satisfaction, work-life balance |
+| manager_survey_data.csv | Job involvement and performance |
+| in_time.csv.gz / out_time.csv.gz | Attendance timestamps across 261 dates in 2015 |
+| data_dictionary.xlsx | Variable definitions |
 
-[Power BI report (.pbix)](power-bi/HR_final.pbix) · [PDF report](power-bi/HR_final.pdf)
+Original inputs: [data](data/).
 
-### 01. Workforce Overview
-Compare headcount, attrition and workforce composition across departments and demographic groups.
+## 4. Data preparation
 
-![Workforce Overview](screenshots/01-workforce-overview.png)
+1. Inspect missing values, employee identifiers and source consistency.
+2. Convert attendance records into paired daily working durations; retain **1,041,930 valid clock-in/out pairs**.
+3. Integrate records by EmployeeID through SQL Server's dbo.EmployeeAnalysis view and validate the output against Pandas.
+4. Calculate attrition rates, investigate overlapping segments and prepare analytical outputs and Power BI measures.
 
-### 02. Attrition Drivers
-Examine travel, commute, working hours, compensation and career-related patterns.
+See [SQL queries](sql/), [Python scripts](src/) and [data audit](results/data_audit.json).
 
-![Attrition Drivers](screenshots/02-attrition-drivers.png)
+## 5. Dashboard and business insights
 
-### 03. Employee Experience
-Explore job satisfaction, work environment, engagement and work-life balance.
+The report includes six pages, progressing from workforce composition to retention actions and predictive evaluation.
 
-![Employee Experience](screenshots/03-employee-experience.png)
+### 5.1 Workforce Overview
 
-### 04. Employee Segmentation
-Compare combined workforce characteristics using cohort size, exit counts and rates.
+The HR department has the highest observed attrition rate, **30.2% (57/189)**, while R&D records the largest number of exits (**453**). Prioritisation therefore needs both rate and volume, rather than rate alone. The overview is displayed in Section 1.
 
-![Employee Segmentation](screenshots/04-employee-segmentation.png)
+### 5.2 Attrition Drivers
 
-### 05. Retention Strategy & What-if Analysis
-Link evidence to action and evaluate hypothetical savings under different reduction, cost-per-exit and budget assumptions.
+![Attrition drivers](screenshots/02-attrition-drivers.png)
 
-![Retention Strategy](screenshots/05-retention-strategy.png)
+- Employees with recorded exits average **8.32 working hours/day**, compared with **7.58** among those without recorded exits.
+- Employees with 0–1 years of tenure have a **34.9%** attrition rate (225/645), approximately 18.8 percentage points above the overall rate.
 
-### 06. Predictive Analytics
-Compare model performance, ROC curves, feature importance and confusion matrices.
+### 5.3 Employee Experience
 
-![Predictive Analytics](screenshots/06-predictive-analytics.png)
+![Employee experience](screenshots/03-employee-experience.png)
 
-## 🔎 Key findings
+Low satisfaction with both the job and work environment is associated with a **38.0%** attrition rate (60/158). Targeted feedback can help clarify the underlying workplace concerns.
 
-| Segment | Exits / profiles | Attrition rate | Suggested action |
-|---|---:|---:|---|
-| Early tenure (0–1 years) | 225/645 | **34.9%** | Pilot onboarding and mentoring |
-| Long working days + frequent travel | 69/160 | **43.1%** | Review workload and scheduling |
-| Low job and environment satisfaction | 60/158 | **38.0%** | Investigate workplace concerns |
+### 5.4 Employee Segmentation
 
-### Business interpretation
+![Employee segmentation](screenshots/04-employee-segmentation.png)
 
-- **Early tenure:** the 0–1 year group is 18.8 percentage points above the overall sample rate, with 225 recorded exits.
-- **Working conditions:** recorded daily hours average 8.32 for leavers versus 7.58 for non-leavers. The combined long-day and frequent-travel group shows elevated attrition.
-- **Department priorities:** HR has a 30.2% rate (57/189), whereas R&D has the largest number of exits (453). Both rate and volume matter when prioritizing interventions.
-- **Employee experience:** low satisfaction in both job and workplace environment is associated with a 38.0% exit rate.
+| Segment | Exits / profiles | Attrition rate |
+| --- | ---: | ---: |
+| Long working days + frequent travel | 69/160 | **43.1%** |
+| Early tenure + long working days | 60/129 | **46.5%** |
+| Early tenure + poor work-life balance | 21/42 | 50.0% (small cohort) |
+| Frequent travel + long commute | 18/111 | 16.2% |
 
-Cohorts may overlap; groups with fewer than 50 profiles are flagged. These descriptive associations are not proof of causality.
+Combined characteristics reveal important differences, but not every combination increases the rate. Cohorts may overlap; groups below 50 profiles are flagged.
 
-## 💡 Retention recommendations
+### 5.5 Retention Strategy & What-if Analysis
 
-1. Pilot structured onboarding and mentoring for early-tenure employees.
-2. Review workload allocation and travel schedules for groups with combined exposure.
-3. Investigate work-environment and satisfaction concerns through targeted feedback.
-4. Compare hypothetical cost savings with the intervention budget using the What-if report. These scenarios represent assumptions rather than realized financial outcomes.
+![Retention strategy](screenshots/05-retention-strategy.png)
 
-## 🤖 Predictive analytics
+| Evidence | Proposed intervention |
+| --- | --- |
+| Elevated attrition in early tenure | Pilot structured onboarding and mentoring |
+| Long days combined with frequent travel | Review workload allocation and travel schedules |
+| Low job and environment satisfaction | Investigate pain points through targeted feedback |
 
-The held-out test set contains 883 profiles and 125 exits. Grouped splitting reduces leakage from repeated profiles, and Random Forest was selected using cross-validation average precision (AP).
+The what-if analysis compares hypothetical exit reductions, cost per exit and intervention budgets. Estimated savings are scenarios, not realised financial outcomes.
+
+## 6. Predictive analytics
+
+![Predictive analytics](screenshots/06-predictive-analytics.png)
+
+The held-out test set includes **883 profiles and 125 exits**. Grouped splitting reduces leakage from repeated profiles. Average precision (AP) is prioritised because attrition is the minority class.
 
 | Model | CV AP | Test AP | Test ROC-AUC | Recall (0.50) |
-|---|---:|---:|---:|---:|
-| Random Forest | 0.329 | 0.375 | 0.714 | 30.4% |
-| Logistic Regression | 0.321 | 0.290 | 0.703 | 65.6% |
-| HistGradientBoosting | 0.291 | 0.392 | 0.711 | 37.6% |
+| --- | ---: | ---: | ---: | ---: |
+| Random Forest | **0.329** | 0.375 | **0.714** | 30.4% |
+| Logistic Regression | 0.321 | 0.290 | 0.703 | **65.6%** |
+| HistGradientBoosting | 0.291 | **0.392** | 0.711 | 37.6% |
 | Decision Tree | 0.244 | 0.268 | 0.604 | 48.8% |
 
-![Precision–Recall](results/precision_recall.png)
+![Precision-recall comparison](results/precision_recall.png)
 
-Random Forest has the highest cross-validation AP, while HistGradientBoosting achieves the highest held-out AP. Logistic Regression offers higher recall at the stated threshold. The models show limited predictive signal and are intended for retrospective research, not individual employment decisions.
+Random Forest is selected by cross-validation AP; HistGradientBoosting performs best on held-out AP, and Logistic Regression provides greater recall at the stated threshold. These moderate results support exploratory analysis, not individual employment decisions.
 
-## 🗂️ Repository structure
+## 7. Repository and reproduction
 
-| Directory | Contents |
-|---|---|
-| [data/](data/) | Source datasets and dictionary |
-| [sql/](sql/) | Integration view and analytical queries |
-| [src/](src/) | Python analysis and Power BI source scripts |
-| [results/](results/) | Analytical CSVs, audit and ML metrics |
+| Folder | Contents |
+| --- | --- |
+| [data/](data/) | Input datasets and dictionary |
+| [sql/](sql/) | Integration and analytical queries |
+| [src/](src/) | Python integration, analysis and Power BI scripts |
+| [results/](results/) | Audit, analytical outputs and model evaluation |
 | [power-bi/](power-bi/) | Final PBIX and PDF |
-| [screenshots/](screenshots/) | Six dashboard screenshots |
+| [screenshots/](screenshots/) | Six report screenshots |
 
-## ⚙️ Reproduction
-
-Open the PBIX in Power BI Desktop. Extract the two compressed attendance files before running the analysis.
+Open the PBIX in Power BI Desktop. Extract the two compressed attendance files to their original CSV names before running the scripts.
 
 ```bash
 pip install -r requirements.txt
@@ -137,8 +148,8 @@ python src/analyze.py --server "<SQL Server instance>"
 python src/business.py --verify-raw
 ```
 
-SQL Server requires ODBC Driver 18 and appropriate Windows Authentication. A Pandas-only alternative is available with `python src/analyze.py --local`. Power BI build scripts require the original PBIP project structure.
+SQL Server requires ODBC Driver 18 and appropriate Windows Authentication. A Pandas-only option is available with `python src/analyze.py --local`. Power BI build scripts require the original PBIP structure.
 
-## 📝 Conclusion
+## 8. Conclusion
 
-This project translates integrated HR data into actionable retention priorities through business analysis and interactive reporting. What-if analysis and ML supplement the findings without replacing real-world validation or management judgment.
+The analysis identifies early tenure, combined workload and travel, and employee experience as priorities for further HR investigation. It connects integrated data to practical retention proposals while acknowledging that retrospective associations do not establish causality. Retention scenarios and predictive results require real-world validation before implementation.
