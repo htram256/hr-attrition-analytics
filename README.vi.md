@@ -1,113 +1,146 @@
-# 👥 HR Analytics — Employee Attrition
+# HR Analytics — Phân tích nghỉ việc và giữ chân nhân sự
 
 [English](README.md) | **Tiếng Việt**
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![SQL Server](https://img.shields.io/badge/SQL%20Server-CC2927?style=for-the-badge)
-![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)
-![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
+![SQL Server](https://img.shields.io/badge/SQL%20Server-CC2927?style=flat-square) ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat-square) ![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?style=flat-square) ![Machine Learning](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square)
 
-## 🎯 Bài toán nghiệp vụ
+## Mục lục
+- [1. Tổng quan dự án](#1-tổng-quan-dự-án)
+- [2. Bài toán nghiệp vụ](#2-bài-toán-nghiệp-vụ)
+- [3. Công cụ và dữ liệu](#3-công-cụ-và-dữ-liệu)
+- [4. Chuẩn bị dữ liệu](#4-chuẩn-bị-dữ-liệu)
+- [5. Dashboard và kết quả phân tích](#5-dashboard-và-kết-quả-phân-tích)
+- [6. Phân tích dự báo](#6-phân-tích-dự-báo)
+- [7. Cấu trúc dự án và hướng dẫn chạy](#7-cấu-trúc-dự-án-và-hướng-dẫn-chạy)
+- [8. Kết luận](#8-kết-luận)
 
-Phân tích tình trạng nghỉ việc, xác định các nhóm nhân sự cần ưu tiên và đề xuất phương án giữ chân dựa trên dữ liệu. Dashboard Power BI kết hợp phân tích mô tả, phân tích đa biến, mô phỏng What-if và đánh giá mô hình dự báo ở mức nghiên cứu.
+---
 
-| Hồ sơ nhân viên | Ghi nhận nghỉ việc | Tỷ lệ nghỉ việc trong mẫu | Không ghi nhận nghỉ việc |
-|:---:|:---:|:---:|:---:|
+## 1. Tổng quan dự án
+
+Dự án phân tích dữ liệu nhân sự kết hợp hồ sơ nhân viên, khảo sát và chấm công nhằm tìm hiểu tình trạng nghỉ việc và xác định các nhóm cần ưu tiên giữ chân. SQL Server và Python phục vụ tích hợp, phân tích dữ liệu; Power BI trực quan hóa kết quả và mô phỏng các kịch bản can thiệp.
+
+| Hồ sơ nhân viên | Ghi nhận nghỉ việc | Tỷ lệ nghỉ việc | Không ghi nhận nghỉ việc |
+| :---: | :---: | :---: | :---: |
 | **4.410** | **711** | **16,12%** | **3.699** |
 
-## 🎯 Mục tiêu phân tích
+**Báo cáo:** [Power BI (.pbix)](power-bi/HR_final.pbix) · [PDF](power-bi/HR_final.pdf)
 
-- Đo lường quy mô và tỷ lệ nghỉ việc theo phòng ban, độ tuổi, thâm niên.
-- Xác định nhóm có tỷ lệ nghỉ việc cao kết hợp với số ca nghỉ thực tế.
-- Đề xuất ưu tiên can thiệp và đánh giá kịch bản chi phí; kiểm tra khả năng phân loại bằng ML.
+![Tổng quan nhân sự](screenshots/01-workforce-overview.png)
 
-## 📂 Dữ liệu và xử lý
+## 2. Bài toán nghiệp vụ
 
-| Nguồn | Nội dung |
-|---|---|
-| general_data.csv | Thông tin nhân sự, công việc và trạng thái nghỉ việc |
-| employee_survey_data.csv | Khảo sát mức độ hài lòng và cân bằng công việc |
-| manager_survey_data.csv | Mức độ tham gia và đánh giá hiệu suất |
-| in_time.csv / out_time.csv | Dữ liệu chấm công |
-| data_dictionary.xlsx | Từ điển dữ liệu |
+Biến động nhân sự có thể gây gián đoạn vận hành và phát sinh chi phí tuyển dụng, đào tạo. Dự án tập trung trả lời ba câu hỏi:
 
-Dữ liệu được chuẩn hóa bằng Python/Pandas, tích hợp theo EmployeeID trong SQL Server qua view `dbo.EmployeeAnalysis`, kiểm tra với bản tích hợp Pandas và xuất các bảng kết quả phục vụ Power BI. Nhật ký kiểm tra nguồn được lưu tại [data_audit.json](results/data_audit.json).
+- Những đặc điểm nhân sự và điều kiện làm việc nào có liên quan đến tình trạng nghỉ việc?
+- Nhóm nhân viên nào cần được ưu tiên khi xét đồng thời tỷ lệ và số lượng nghỉ việc?
+- Làm thế nào đánh giá phương án giữ chân, chi phí giả định và sử dụng mô hình dự báo như một nguồn thông tin bổ trợ?
 
-Dữ liệu chấm công gồm 261 cột ngày năm 2015; kiểm tra được 1.041.930 cặp giờ vào/ra hợp lệ. Hai CSV chấm công được lưu dạng gzip trên GitHub để giảm dung lượng; giải nén về tên gốc trước khi chạy mã.
+## 3. Công cụ và dữ liệu
 
-## 📊 Dashboard Power BI
+| Công cụ | Vai trò |
+| --- | --- |
+| SQL Server | Tích hợp bảng, xây dựng view và truy vấn phân tích |
+| Python / Pandas | Làm sạch, đối soát, phân tích khám phá và xuất kết quả |
+| Power BI / DAX | KPI, phân nhóm, bộ lọc tương tác và mô phỏng What-if |
+| scikit-learn | Phân loại, kiểm định theo nhóm và so sánh mô hình |
 
-[File Power BI (.pbix)](power-bi/HR_final.pbix) · [Bản PDF](power-bi/HR_final.pdf)
+### Nguồn dữ liệu
 
-### 01. Workforce Overview
-Tổng quan quy mô nhân sự, tỷ lệ nghỉ việc, cơ cấu độ tuổi, phòng ban và vị trí.
-![Workforce Overview](screenshots/01-workforce-overview.png)
+| Tệp | Nội dung |
+| --- | --- |
+| general_data.csv | Nhân khẩu học, đặc điểm công việc và nhãn nghỉ việc |
+| employee_survey_data.csv | Hài lòng công việc, môi trường và cân bằng cuộc sống |
+| manager_survey_data.csv | Mức độ tham gia công việc và đánh giá hiệu suất |
+| in_time.csv.gz / out_time.csv.gz | Dữ liệu chấm công với 261 cột ngày năm 2015 |
+| data_dictionary.xlsx | Từ điển biến |
 
-### 02. Attrition Drivers
-Phân tích điều kiện làm việc, công tác, khoảng cách, khối lượng công việc và thu nhập.
-![Attrition Drivers](screenshots/02-attrition-drivers.png)
+Dữ liệu đầu vào: [data](data/).
 
-### 03. Employee Experience
-Đánh giá trải nghiệm nhân viên thông qua mức độ hài lòng, sự gắn kết và cân bằng công việc.
-![Employee Experience](screenshots/03-employee-experience.png)
+## 4. Chuẩn bị dữ liệu
 
-### 04. Employee Segmentation
-Phân tích các nhóm kết hợp theo tỷ lệ nghỉ việc, số ca nghỉ và quy mô mẫu.
-![Employee Segmentation](screenshots/04-employee-segmentation.png)
+1. Kiểm tra giá trị thiếu, mã nhân viên và tính nhất quán giữa các nguồn.
+2. Ghép thời điểm vào/ra để tính thời lượng làm việc; ghi nhận **1.041.930 cặp chấm công hợp lệ**.
+3. Tích hợp theo EmployeeID qua view dbo.EmployeeAnalysis trong SQL Server, đối soát kết quả bằng Pandas.
+4. Tính tỷ lệ nghỉ việc, phân tích các nhóm kết hợp và chuẩn bị kết quả cho Power BI.
 
-### 05. Retention Strategy & What-if Analysis
-Liên kết bằng chứng với đề xuất can thiệp và mô phỏng tác động tài chính theo giả định về mức giảm nghỉ việc, chi phí mỗi ca nghỉ và ngân sách.
-![Retention Strategy](screenshots/05-retention-strategy.png)
+Chi tiết: [SQL](sql/) · [Python](src/) · [Kiểm tra dữ liệu](results/data_audit.json).
 
-### 06. Predictive Analytics
-So sánh mô hình dự báo, ROC, permutation importance và confusion matrix.
-![Predictive Analytics](screenshots/06-predictive-analytics.png)
+## 5. Dashboard và kết quả phân tích
 
-## 🔎 Phát hiện nổi bật
+Báo cáo gồm sáu trang theo mạch tổng quan → phân tích → đề xuất → đánh giá dự báo.
 
-| Nhóm | Số ca nghỉ / quy mô mẫu | Tỷ lệ | Gợi ý hành động |
-|---|---:|---:|---|
-| Thâm niên 0–1 năm | 225/645 | 34,9% | Thử nghiệm onboarding và mentoring |
-| Ngày làm việc dài + công tác thường xuyên | 69/160 | 43,1% | Rà soát lịch làm việc, công tác và phân bổ nguồn lực |
-| Điểm hài lòng công việc và môi trường thấp | 60/158 | 38,0% | Tổ chức trao đổi và xác định vấn đề môi trường |
+### 5.1 Workforce Overview — Tổng quan nhân sự
 
-Các tỷ lệ trên là kết quả quan sát trong mẫu, không chứng minh quan hệ nhân quả. Nhóm dưới 50 hồ sơ được đánh dấu để tránh diễn giải quá mức; các nhóm có thể chồng lặp.
+Phòng HR có tỷ lệ nghỉ việc quan sát được cao nhất, **30,2% (57/189)**, trong khi R&D có số lượt nghỉ việc cao nhất (**453**). Do đó, cần xem xét đồng thời tỷ lệ và số lượng nghỉ việc khi xác định ưu tiên. Hình tổng quan được trình bày ở mục 1.
 
-### 💡 Diễn giải nghiệp vụ
+### 5.2 Attrition Drivers — Các yếu tố liên quan
 
-- **Thâm niên:** nhóm 0–1 năm có tỷ lệ nghỉ 34,9%, cao hơn toàn mẫu 18,8 điểm phần trăm; 225 ca nghỉ cho thấy đây là ưu tiên có quy mô đáng kể.
-- **Khối lượng công việc:** nhóm nghỉ việc có thời gian làm việc trung bình ghi nhận 8,32 giờ, so với 7,58 giờ ở nhóm không ghi nhận nghỉ. Nhóm kết hợp ngày làm dài và công tác thường xuyên đạt 43,1%.
-- **Phòng ban:** HR có tỷ lệ nghỉ 30,2% (57/189); R&D có 453 ca nghỉ, lớn nhất xét theo số lượng. Cần cân nhắc cả tỷ lệ và quy mô.
-- **What-if:** thay đổi giả định mức giảm nghỉ việc, chi phí mỗi ca và ngân sách để so sánh lợi ích dự kiến; đây không phải khoản tiết kiệm thực tế đã đạt được.
+![Các yếu tố nghỉ việc](screenshots/02-attrition-drivers.png)
 
-## 🤖 Đánh giá dự báo
+- Nhóm nghỉ việc có thời gian làm việc trung bình **8,32 giờ/ngày**, so với **7,58 giờ** ở nhóm không ghi nhận nghỉ việc.
+- Nhóm thâm niên 0–1 năm có tỷ lệ nghỉ việc **34,9% (225/645)**, cao hơn tỷ lệ chung khoảng 18,8 điểm phần trăm.
 
-Tập kiểm tra gồm 883 hồ sơ, trong đó 125 ca nghỉ việc. Phân chia theo nhóm hồ sơ lặp để hạn chế rò rỉ dữ liệu. Random Forest được chọn theo Average Precision (AP) cross-validation, không dựa trên tập kiểm tra.
+### 5.3 Employee Experience — Trải nghiệm nhân viên
+
+![Trải nghiệm nhân viên](screenshots/03-employee-experience.png)
+
+Nhóm có mức hài lòng thấp đồng thời về công việc và môi trường làm việc ghi nhận tỷ lệ nghỉ việc **38,0% (60/158)**. Cần thu thập phản hồi có trọng tâm để hiểu rõ các vấn đề trong trải nghiệm làm việc.
+
+### 5.4 Employee Segmentation — Phân nhóm nhân sự
+
+![Phân nhóm](screenshots/04-employee-segmentation.png)
+
+| Nhóm | Nghỉ việc / Tổng số | Tỷ lệ |
+| --- | ---: | ---: |
+| Giờ làm dài + công tác thường xuyên | 69/160 | **43,1%** |
+| Thâm niên thấp + giờ làm dài | 60/129 | **46,5%** |
+| Thâm niên thấp + cân bằng cuộc sống kém | 21/42 | 50,0% (mẫu nhỏ) |
+| Công tác thường xuyên + đi làm xa | 18/111 | 16,2% |
+
+Phân tích kết hợp cho thấy sự khác biệt giữa các nhóm, nhưng không phải tổ hợp nào cũng có tỷ lệ cao. Các nhóm có thể giao nhau; nhóm dưới 50 hồ sơ được đánh dấu để thận trọng khi diễn giải.
+
+### 5.5 Retention Strategy & What-if Analysis — Chiến lược giữ chân
+
+![Chiến lược giữ chân](screenshots/05-retention-strategy.png)
+
+| Phát hiện | Đề xuất |
+| --- | --- |
+| Tỷ lệ nghỉ việc cao ở nhóm thâm niên thấp | Thử nghiệm onboarding và mentoring có cấu trúc |
+| Giờ làm dài kết hợp công tác thường xuyên | Rà soát phân bổ khối lượng công việc và lịch công tác |
+| Hài lòng thấp về công việc và môi trường | Thu thập phản hồi để xác định vấn đề cụ thể |
+
+What-if mô phỏng mức giảm nghỉ việc, chi phí mỗi lượt nghỉ và ngân sách can thiệp. Khoản tiết kiệm ước tính là kết quả giả định, không phải hiệu quả tài chính đã đạt được.
+
+## 6. Phân tích dự báo
+
+![Phân tích dự báo](screenshots/06-predictive-analytics.png)
+
+Tập kiểm thử độc lập gồm **883 hồ sơ và 125 trường hợp nghỉ việc**. Chia dữ liệu theo nhóm giúp giảm rò rỉ từ các hồ sơ lặp lại. Average Precision (AP) được ưu tiên vì nhãn nghỉ việc chiếm tỷ trọng thấp.
 
 | Mô hình | CV AP | Test AP | Test ROC-AUC | Recall (0,50) |
-|---|---:|---:|---:|---:|
-| Random Forest | 0,329 | 0,375 | 0,714 | 30,4% |
-| Logistic Regression | 0,321 | 0,290 | 0,703 | 65,6% |
-| HistGradientBoosting | 0,291 | 0,392 | 0,711 | 37,6% |
+| --- | ---: | ---: | ---: | ---: |
+| Random Forest | **0,329** | 0,375 | **0,714** | 30,4% |
+| Logistic Regression | 0,321 | 0,290 | 0,703 | **65,6%** |
+| HistGradientBoosting | 0,291 | **0,392** | 0,711 | 37,6% |
 | Decision Tree | 0,244 | 0,268 | 0,604 | 48,8% |
 
-![Precision–Recall](results/precision_recall.png)
+![So sánh Precision-Recall](results/precision_recall.png)
 
-Kết quả cho thấy mô hình có tín hiệu phân loại nhưng còn hạn chế. Đây là đánh giá nghiên cứu trên dữ liệu lịch sử, không phải hệ thống dự báo nhân sự vận hành thực tế.
+Random Forest được chọn theo CV AP; HistGradientBoosting có Test AP cao nhất, còn Logistic Regression có Recall cao hơn tại ngưỡng đã nêu. Kết quả dự báo ở mức vừa phải, chỉ phục vụ nghiên cứu khám phá, không dùng để quyết định việc làm của từng cá nhân.
 
-## 🗂️ Cấu trúc repository
+## 7. Cấu trúc dự án và hướng dẫn chạy
 
-- `data/`: 5 CSV gốc và từ điển dữ liệu.
-- `sql/`: truy vấn phân tích và view tích hợp.
-- `src/`: xử lý, phân tích, đánh giá mô hình và script dựng Power BI.
-- `results/`: dữ liệu tích hợp, bảng phân tích, nhật ký và kết quả đánh giá.
-- `power-bi/`: file PBIX cuối và PDF.
-- `screenshots/`: ảnh xuất từ PDF của 6 trang báo cáo.
+| Thư mục | Nội dung |
+| --- | --- |
+| [data/](data/) | Dữ liệu nguồn và từ điển |
+| [sql/](sql/) | Tích hợp và truy vấn phân tích |
+| [src/](src/) | Mã Python tích hợp, phân tích và Power BI |
+| [results/](results/) | Kiểm tra dữ liệu, kết quả phân tích và đánh giá ML |
+| [power-bi/](power-bi/) | Báo cáo PBIX và PDF |
+| [screenshots/](screenshots/) | Sáu ảnh dashboard |
 
-## ⚙️ Sử dụng
-
-Mở file PBIX trong Power BI Desktop để khám phá báo cáo đã lưu. Để chạy lại phân tích từ nguồn, cài Python và các thư viện:
+Mở PBIX bằng Power BI Desktop. Giải nén hai tệp chấm công về tên CSV gốc trước khi chạy.
 
 ```bash
 pip install -r requirements.txt
@@ -115,8 +148,8 @@ python src/analyze.py --server "<SQL Server instance>"
 python src/business.py --verify-raw
 ```
 
-SQL Server cần ODBC Driver 18 và Windows Authentication phù hợp. Có thể tái lập phần tích hợp bằng Pandas với `python src/analyze.py --local`. Các script dựng báo cáo PBIP là mã nguồn tham khảo; cần có cấu trúc dự án PBIP gốc để chạy quy trình dựng báo cáo. Bản PBIX cuối đã được cung cấp riêng.
+SQL Server cần ODBC Driver 18 và Windows Authentication phù hợp. Có thể dùng Pandas với `python src/analyze.py --local`. Script xây dựng Power BI cần cấu trúc PBIP gốc.
 
-## 📝 Kết luận
+## 8. Kết luận
 
-Dự án kết hợp tích hợp dữ liệu, phân tích nghiệp vụ và trực quan hóa để xác định các vấn đề giữ chân nhân viên cần ưu tiên. What-if và Machine Learning bổ trợ cho việc đánh giá phương án, không thay thế kiểm chứng thực tế hoặc quyết định quản trị.
+Dự án xác định thâm niên thấp, khối lượng công việc kết hợp công tác và trải nghiệm nhân viên là những hướng cần ưu tiên tìm hiểu. Kết quả giúp chuyển dữ liệu tích hợp thành đề xuất giữ chân có căn cứ, nhưng các mối liên hệ quan sát không chứng minh quan hệ nhân quả. Kịch bản What-if và mô hình dự báo cần được kiểm chứng thực tế trước khi áp dụng.
