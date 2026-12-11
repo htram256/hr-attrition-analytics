@@ -68,49 +68,74 @@ Chi tiết: [SQL](sql/) · [Python](src/) · [Kiểm tra dữ liệu](results/da
 
 ## 5. Dashboard và kết quả phân tích
 
-Báo cáo gồm sáu trang theo mạch tổng quan → phân tích → đề xuất → đánh giá dự báo.
+Báo cáo gồm sáu trang, triển khai theo mạch **Dữ liệu → Insight → Tác động nghiệp vụ → Hành động**, từ phân tích hiện trạng đến đề xuất giữ chân và đánh giá dự báo.
 
-### 5.1 Workforce Overview — Tổng quan nhân sự
+### 5.1 Workforce Overview — Tỷ lệ hay quy mô nghỉ việc?
 
-Phòng HR có tỷ lệ nghỉ việc quan sát được cao nhất, **30,2% (57/189)**, trong khi R&D có số lượt nghỉ việc cao nhất (**453**). Do đó, cần xem xét đồng thời tỷ lệ và số lượng nghỉ việc khi xác định ưu tiên. Hình tổng quan được trình bày ở mục 1. Thu nhập bình quân khoảng **19,51 triệu VND/tháng**.
+- **HR:** Tỷ lệ nghỉ việc 30,2% (57/189), gần gấp đôi tỷ lệ chung 16,12%.
+- **R&D:** 453/2.883 hồ sơ nghỉ việc (15,7%), chiếm 63,7% tổng số trường hợp nghỉ việc.
+- Thu nhập bình quân khoảng **19,51 triệu VND/tháng**.
 
-### 5.2 Attrition Drivers — Các yếu tố liên quan
+**Hàm ý nghiệp vụ:** HR cần được tìm hiểu chuyên sâu vì tỷ lệ nghỉ việc cao, trong khi R&D cần được quan tâm do quy mô ảnh hưởng đến vận hành. Không nên phân bổ nguồn lực giữ chân chỉ dựa vào tỷ lệ. Hình tổng quan được trình bày ở mục 1.
+
+### 5.2 Attrition Drivers — Thâm niên, áp lực công việc và phát triển nghề nghiệp
 
 ![Các yếu tố nghỉ việc](screenshots/02-attrition-drivers.png)
 
-- Nhóm nghỉ việc có thời gian làm việc trung bình **8,32 giờ/ngày**, so với **7,58 giờ** ở nhóm không ghi nhận nghỉ việc.
-- Nhóm thâm niên 0–1 năm có tỷ lệ nghỉ việc **34,9% (225/645)**, cao hơn tỷ lệ chung khoảng 18,8 điểm phần trăm.
+**Rủi ro mất nhân sự mới (Early-tenure attrition).** Nhóm thâm niên 0–1 năm có tỷ lệ nghỉ việc **34,9% (225/645)**, gấp 2,17 lần mức chung và chiếm 31,6% tổng số trường hợp nghỉ việc. Đây là cơ sở để ưu tiên xem xét onboarding và khả năng thích nghi với công việc trong giai đoạn đầu.
 
-### 5.3 Employee Experience — Trải nghiệm nhân viên
+**Áp lực công việc và công tác.** Nhóm nghỉ việc có thời lượng làm việc ghi nhận trung bình **8,32 giờ/ngày**, so với 7,58 giờ ở nhóm còn lại. Nhóm công tác thường xuyên dù chỉ đi làm cách 0–4 km có tỷ lệ nghỉ việc **33,7% (102/303)**. Khoảng cách không đủ để giải thích toàn bộ sự khác biệt; cần xem xét đồng thời lịch công tác, thời gian nghỉ và phân bổ công việc.
+
+**Thu nhập cao chưa đủ để giữ chân.** Tại Job Level 2, nhóm thu nhập từ 30 triệu VND/tháng và 0 năm kể từ lần thăng tiến gần nhất có tỷ lệ nghỉ việc **31,4% (33/105)**. Mức lương cao và thăng tiến gần đây không nhất thiết đi kèm tỷ lệ nghỉ việc thấp. Cần tìm hiểu kỳ vọng về vai trò và cơ hội phát triển thay vì chỉ tập trung vào lương.
+
+### 5.3 Employee Experience — Nghịch lý gắn kết
 
 ![Trải nghiệm nhân viên](screenshots/03-employee-experience.png)
 
-Nhóm có mức hài lòng thấp đồng thời về công việc và môi trường làm việc ghi nhận tỷ lệ nghỉ việc **38,0% (60/158)**. Cần thu thập phản hồi có trọng tâm để hiểu rõ các vấn đề trong trải nghiệm làm việc.
+- Hài lòng thấp đồng thời về công việc và môi trường: **38,0% (60/158)**, cao hơn mức chung 21,9 điểm phần trăm.
+- Mức độ tham gia công việc cao nhưng hài lòng công việc thấp: **22,4% (116/517)**, cao hơn 6,3 điểm phần trăm.
 
-### 5.4 Employee Segmentation — Phân nhóm nhân sự
+**Hàm ý nghiệp vụ:** Mức độ tham gia công việc cao không đồng nghĩa với hài lòng hoặc gắn bó lâu dài. Các buổi lắng nghe và trao đổi định kỳ có thể giúp xác định cụ thể vấn đề cần cải thiện trước khi triển khai giải pháp.
+
+### 5.4 Employee Segmentation — Ưu tiên tổ hợp yếu tố thay vì phân tích riêng lẻ
 
 ![Phân nhóm](screenshots/04-employee-segmentation.png)
 
-| Nhóm | Nghỉ việc / Tổng số | Tỷ lệ |
-| --- | ---: | ---: |
-| Giờ làm dài + công tác thường xuyên | 69/160 | **43,1%** |
-| Thâm niên thấp + giờ làm dài | 60/129 | **46,5%** |
-| Thâm niên thấp + cân bằng cuộc sống kém | 21/42 | 50,0% (mẫu nhỏ) |
-| Công tác thường xuyên + đi làm xa | 18/111 | 16,2% |
+| Nhóm | Nghỉ việc / Tổng số | Tỷ lệ | Chênh lệch mức chung |
+| --- | ---: | ---: | ---: |
+| Thâm niên 0–1 năm | 225/645 | **34,9%** | +18,8 đpt |
+| Giờ làm dài + công tác thường xuyên | 69/160 | **43,1%** | +27,0 đpt |
+| Thâm niên thấp + từ 9 giờ làm việc ghi nhận/ngày | 60/129 | **46,5%** | +30,4 đpt |
+| Thâm niên thấp + cân bằng cuộc sống kém | 21/42 | 50,0% (mẫu nhỏ) | +33,9 đpt |
+| Công tác thường xuyên + đi làm xa | 18/111 | 16,2% | +0,1 đpt |
 
-Phân tích kết hợp cho thấy sự khác biệt giữa các nhóm, nhưng không phải tổ hợp nào cũng có tỷ lệ cao. Các nhóm có thể giao nhau; nhóm dưới 50 hồ sơ được đánh dấu để thận trọng khi diễn giải.
+**Hàm ý nghiệp vụ:** Không phải mọi tổ hợp điều kiện bất lợi đều có tỷ lệ nghỉ việc cao; công tác thường xuyên kết hợp đi làm xa gần mức chung. Ưu tiên các nhóm có cả tỷ lệ cao và số trường hợp đáng kể, đặc biệt là thâm niên thấp và khối lượng công việc. Các nhóm có thể giao nhau; cần thận trọng với mẫu nhỏ. Mối liên hệ quan sát không chứng minh quan hệ nhân quả.
 
-### 5.5 Retention Strategy & What-if Analysis — Chiến lược giữ chân
+### 5.5 Retention Strategy & What-if Analysis — Từ insight đến hành động
 
 ![Chiến lược giữ chân](screenshots/05-retention-strategy.png)
 
-| Phát hiện | Đề xuất |
-| --- | --- |
-| Tỷ lệ nghỉ việc cao ở nhóm thâm niên thấp | Thử nghiệm onboarding và mentoring có cấu trúc |
-| Giờ làm dài kết hợp công tác thường xuyên | Rà soát phân bổ khối lượng công việc và lịch công tác |
-| Hài lòng thấp về công việc và môi trường | Thu thập phản hồi để xác định vấn đề cụ thể |
+| Ưu tiên | Bằng chứng | Đề xuất thử nghiệm | KPI theo dõi |
+| --- | --- | --- | --- |
+| P1 | Thâm niên thấp: 34,9% | Buddy/mentoring, check-in 30/60/90 ngày | Nghỉ việc ở nhân viên mới, tỷ lệ hoàn thành check-in |
+| P1 | Giờ làm dài + công tác thường xuyên: 43,1% | Rà soát lịch làm, công tác và thời gian nghỉ | Số ngày làm dài, nghỉ việc trong nhóm mục tiêu |
+| P2 | Hài lòng thấp về công việc và môi trường: 38% | Lắng nghe phản hồi và theo dõi cải thiện | Job Satisfaction, Environment Satisfaction |
+| P2 | Nhóm Job Level 2 thu nhập cao: 31,4% | Xem xét lộ trình nghề nghiệp và kỳ vọng vai trò | Nghỉ việc theo cấp bậc, hoàn thành trao đổi nghề nghiệp |
 
-What-if mô phỏng mức giảm nghỉ việc, chi phí mỗi lượt nghỉ và ngân sách can thiệp. Kịch bản mặc định giả định giảm tương đối 10% số lượt nghỉ việc, chi phí 30 triệu VND/lượt và ngân sách 900 triệu VND: dự kiến tránh 71,1 lượt nghỉ việc, chi phí tránh được 2,133 tỷ VND và giá trị ròng 1,233 tỷ VND. Khoản tiết kiệm ước tính là kết quả giả định, không phải hiệu quả tài chính đã đạt được.
+**Tác động tài chính — kịch bản giả định mặc định**
+
+| KPI | Giá trị mô phỏng |
+| --- | ---: |
+| Tỷ lệ nghỉ việc quan sát | 16,12% |
+| Mức giảm tương đối giả định | 10% |
+| Tỷ lệ nghỉ việc mô phỏng | 14,51% |
+| Số lượt nghỉ việc kỳ vọng tránh được | 71,1 |
+| Chi phí mỗi lượt nghỉ việc | 30 triệu VND |
+| Ngân sách chương trình | 900 triệu VND |
+| Chi phí tránh được dự kiến | 2,133 tỷ VND |
+| Giá trị ròng mô phỏng | **1,233 tỷ VND** |
+
+Đây là mô hình hỗ trợ lập kế hoạch, không phải khoản tiết kiệm đã đạt được. Cần triển khai thử nghiệm và đo lường hiệu quả thực tế để đánh giá tác động và chi phí.
 
 ## 6. Phân tích dự báo
 
