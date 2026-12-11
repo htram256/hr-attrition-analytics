@@ -72,7 +72,7 @@ The report includes six pages, progressing from workforce composition to retenti
 
 ### 5.1 Workforce Overview
 
-The HR department has the highest observed attrition rate, **30.2% (57/189)**, while R&D records the largest number of exits (**453**). Prioritisation therefore needs both rate and volume, rather than rate alone. The overview is displayed in Section 1.
+The HR department has the highest observed attrition rate, **30.2% (57/189)**, while R&D records the largest number of exits (**453**). Prioritisation therefore needs both rate and volume, rather than rate alone. The overview is displayed in Section 1. Average monthly income is approximately **VND 19.51 million**.
 
 ### 5.2 Attrition Drivers
 
@@ -110,7 +110,7 @@ Combined characteristics reveal important differences, but not every combination
 | Long days combined with frequent travel | Review workload allocation and travel schedules |
 | Low job and environment satisfaction | Investigate pain points through targeted feedback |
 
-The what-if analysis compares hypothetical exit reductions, cost per exit and intervention budgets. Estimated savings are scenarios, not realised financial outcomes.
+The what-if analysis compares hypothetical exit reductions, cost per exit and intervention budgets. The default scenario assumes a 10% relative exit reduction, VND 30 million per exit and a VND 900 million programme budget: 71.1 expected avoided exits, VND 2.133 billion gross avoided cost and VND 1.233 billion net scenario value. Estimated savings are scenarios, not realised financial outcomes.
 
 ## 6. Predictive analytics
 
@@ -148,15 +148,8 @@ python src/analyze.py --server "<SQL Server instance>"
 python src/business.py --verify-raw
 ```
 
-SQL Server requires ODBC Driver 18 and appropriate Windows Authentication. A Pandas-only option is available with `python src/analyze.py --local`. Power BI build scripts require the original PBIP structure.
+SQL Server requires ODBC Driver 18 and appropriate Windows Authentication. A Pandas-only option is available with `python src/analyze.py --local`. Power BI build scripts require the original PBIP structure. Published SQL/Python scripts and analytical exports retain the earlier source-currency reference version.
 
 ## 8. Conclusion
 
 The analysis identifies early tenure, combined workload and travel, and employee experience as priorities for further HR investigation. It connects integrated data to practical retention proposals while acknowledging that retrospective associations do not establish causality. Retention scenarios and predictive results require real-world validation before implementation.
-
-
-### Currency presentation (VND)
-
-The updated PBIX, PDF and screenshots present monetary values in VND using a fixed illustrative conversion of **1 INR = 300 VND**. Original source amounts and model inputs remain unchanged. Average monthly income is approximately **VND 19.51 million**.
-
-The default what-if scenario assumes a 10% relative exit reduction, VND 30 million per exit and a VND 900 million programme budget: 71.1 expected avoided exits, VND 2.133 billion gross avoided cost and VND 1.233 billion net scenario value. These are hypothetical planning values, not realised savings. The published SQL/Python scripts and result exports are the earlier INR-based reference version pending source synchronisation.
