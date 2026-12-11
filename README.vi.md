@@ -30,7 +30,7 @@ Dự án phân tích dữ liệu nhân sự kết hợp hồ sơ nhân viên, kh
 
 ## 2. Bài toán nghiệp vụ
 
-Trong tình huống nghiên cứu giả định, doanh nghiệp XYZ có **4.410 hồ sơ nhân viên**, trong đó **711 trường hợp nghỉ việc (16,12%)**. Biến động nhân sự có thể ảnh hưởng đến sự ổn định của đội ngũ, hiệu quả vận hành và chi phí tuyển dụng, đào tạo.
+Dữ liệu nhân sự của doanh nghiệp XYZ gồm **4.410 hồ sơ nhân viên**, trong đó **711 trường hợp nghỉ việc (16,12%)**. Biến động nhân sự có thể ảnh hưởng đến sự ổn định của đội ngũ, hiệu quả vận hành và chi phí tuyển dụng, đào tạo.
 
 Dự án tập trung trả lời bốn câu hỏi:
 
