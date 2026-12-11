@@ -153,3 +153,10 @@ SQL Server requires ODBC Driver 18 and appropriate Windows Authentication. A Pan
 ## 8. Conclusion
 
 The analysis identifies early tenure, combined workload and travel, and employee experience as priorities for further HR investigation. It connects integrated data to practical retention proposals while acknowledging that retrospective associations do not establish causality. Retention scenarios and predictive results require real-world validation before implementation.
+
+
+### Currency presentation (VND)
+
+The updated PBIX, PDF and screenshots present monetary values in VND using a fixed illustrative conversion of **1 INR = 300 VND**. Original source amounts and model inputs remain unchanged. Average monthly income is approximately **VND 19.51 million**.
+
+The default what-if scenario assumes a 10% relative exit reduction, VND 30 million per exit and a VND 900 million programme budget: 71.1 expected avoided exits, VND 2.133 billion gross avoided cost and VND 1.233 billion net scenario value. These are hypothetical planning values, not realised savings. The published SQL/Python scripts and result exports are the earlier INR-based reference version pending source synchronisation.
