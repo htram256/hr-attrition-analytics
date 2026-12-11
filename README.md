@@ -68,49 +68,74 @@ See [SQL queries](sql/), [Python scripts](src/) and [data audit](results/data_au
 
 ## 5. Dashboard and business insights
 
-The report includes six pages, progressing from workforce composition to retention actions and predictive evaluation.
+The six-page report follows **Data → Insight → Business Impact → Action**, combining descriptive evidence with targeted retention proposals and predictive evaluation.
 
-### 5.1 Workforce Overview
+### 5.1 Workforce Overview — Rate versus scale
 
-The HR department has the highest observed attrition rate, **30.2% (57/189)**, while R&D records the largest number of exits (**453**). Prioritisation therefore needs both rate and volume, rather than rate alone. The overview is displayed in Section 1. Average monthly income is approximately **VND 19.51 million**.
+- **HR:** 30.2% attrition (57/189), nearly twice the overall rate of 16.12%.
+- **R&D:** 453 exits out of 2,883 profiles (15.7%), accounting for 63.7% of all recorded exits.
+- Average monthly income is approximately **VND 19.51 million**.
 
-### 5.2 Attrition Drivers
+**Business implication:** HR warrants targeted investigation because of its elevated rate, while R&D warrants attention because of its larger operational exposure. A high rate alone is not sufficient to allocate retention resources. See the overview in Section 1.
+
+### 5.2 Attrition Drivers — Early tenure, workload and career progression
 
 ![Attrition drivers](screenshots/02-attrition-drivers.png)
 
-- Employees with recorded exits average **8.32 working hours/day**, compared with **7.58** among those without recorded exits.
-- Employees with 0–1 years of tenure have a **34.9%** attrition rate (225/645), approximately 18.8 percentage points above the overall rate.
+**Early-tenure attrition.** Employees with 0–1 years of tenure recorded **34.9% attrition (225/645)**, 2.17 times the overall rate and 31.6% of all recorded exits. This highlights onboarding and early role adjustment as priorities for investigation.
 
-### 5.3 Employee Experience
+**Workload and travel pressure.** Employees with recorded exits averaged **8.32 recorded hours/day**, compared with 7.58 among those without recorded exits. Frequent travellers with a 0–4 km commute recorded **33.7% attrition (102/303)**, suggesting commute distance alone is insufficient to explain the pattern. Review rosters, rest periods and travel demands together.
+
+**Compensation and career growth.** At Job Level 2, employees earning VND 30 million or more with zero years since last promotion recorded **31.4% attrition (33/105)**. High pay and recent promotion do not necessarily coincide with lower attrition; investigate role expectations and development opportunities rather than assuming salary alone is the solution.
+
+### 5.3 Employee Experience — The engagement paradox
 
 ![Employee experience](screenshots/03-employee-experience.png)
 
-Low satisfaction with both the job and work environment is associated with a **38.0%** attrition rate (60/158). Targeted feedback can help clarify the underlying workplace concerns.
+- Low job and environment satisfaction: **38.0% attrition (60/158)**, +21.9 percentage points above the company rate.
+- High job involvement combined with low job satisfaction: **22.4% (116/517)**, +6.3 percentage points.
 
-### 5.4 Employee Segmentation
+**Business implication:** Involvement does not necessarily imply satisfaction or long-term commitment. Targeted listening sessions and manager check-ins can help identify specific workplace concerns before designing interventions.
+
+### 5.4 Employee Segmentation — Prioritise combinations, not isolated factors
 
 ![Employee segmentation](screenshots/04-employee-segmentation.png)
 
-| Segment | Exits / profiles | Attrition rate |
-| --- | ---: | ---: |
-| Long working days + frequent travel | 69/160 | **43.1%** |
-| Early tenure + long working days | 60/129 | **46.5%** |
-| Early tenure + poor work-life balance | 21/42 | 50.0% (small cohort) |
-| Frequent travel + long commute | 18/111 | 16.2% |
+| Segment | Exits / profiles | Attrition rate | Gap vs overall |
+| --- | ---: | ---: | ---: |
+| Early tenure | 225/645 | **34.9%** | +18.8 pp |
+| Long working days + frequent travel | 69/160 | **43.1%** | +27.0 pp |
+| Early tenure + 9+ recorded hours/day | 60/129 | **46.5%** | +30.4 pp |
+| Early tenure + poor work-life balance | 21/42 | 50.0% (small cohort) | +33.9 pp |
+| Frequent travel + long commute | 18/111 | 16.2% | +0.1 pp |
 
-Combined characteristics reveal important differences, but not every combination increases the rate. Cohorts may overlap; groups below 50 profiles are flagged.
+**Business implication:** Not all combinations show elevated attrition; frequent travel combined with long commuting is close to the overall rate. Prioritise the groups with both meaningful exit counts and elevated rates, especially early tenure and workload-related combinations. Cohorts overlap and small samples require caution. Associations are not evidence of causality.
 
-### 5.5 Retention Strategy & What-if Analysis
+### 5.5 Retention Strategy & What-if Analysis — From insight to action
 
 ![Retention strategy](screenshots/05-retention-strategy.png)
 
-| Evidence | Proposed intervention |
-| --- | --- |
-| Elevated attrition in early tenure | Pilot structured onboarding and mentoring |
-| Long days combined with frequent travel | Review workload allocation and travel schedules |
-| Low job and environment satisfaction | Investigate pain points through targeted feedback |
+| Priority | Evidence | Proposed pilot | Monitoring KPI |
+| --- | --- | --- | --- |
+| P1 | Early tenure: 34.9% | Buddy programme and structured 30/60/90-day check-ins | Early-tenure exits, check-in completion |
+| P1 | Long days + frequent travel: 43.1% | Review rosters, travel schedules and rest periods | Recorded long days, exits among eligible staff |
+| P2 | Low job + environment satisfaction: 38.0% | Targeted listening sessions and follow-up actions | Job and environment satisfaction |
+| P2 | High-income Job Level 2 cohort: 31.4% | Review career pathways and role expectations | Attrition by job level, career check-in completion |
 
-The what-if analysis compares hypothetical exit reductions, cost per exit and intervention budgets. The default scenario assumes a 10% relative exit reduction, VND 30 million per exit and a VND 900 million programme budget: 71.1 expected avoided exits, VND 2.133 billion gross avoided cost and VND 1.233 billion net scenario value. Estimated savings are scenarios, not realised financial outcomes.
+**Financial impact — illustrative default scenario**
+
+| KPI | Scenario |
+| --- | ---: |
+| Observed attrition rate | 16.12% |
+| Relative reduction assumption | 10% |
+| Simulated attrition rate | 14.51% |
+| Expected exits avoided | 71.1 |
+| Cost per exit | VND 30 million |
+| Programme budget | VND 900 million |
+| Gross avoided cost | VND 2.133 billion |
+| Net scenario value | **VND 1.233 billion** |
+
+This is a planning model, not realised savings. A measured pilot is required to establish actual intervention effects and costs.
 
 ## 6. Predictive analytics
 
