@@ -30,11 +30,16 @@ Dự án phân tích dữ liệu nhân sự kết hợp hồ sơ nhân viên, kh
 
 ## 2. Bài toán nghiệp vụ
 
-Biến động nhân sự có thể gây gián đoạn vận hành và phát sinh chi phí tuyển dụng, đào tạo. Dự án tập trung trả lời ba câu hỏi:
+Trong tình huống nghiên cứu giả định, doanh nghiệp XYZ có **4.410 hồ sơ nhân viên**, trong đó **711 trường hợp nghỉ việc (16,12%)**. Biến động nhân sự có thể ảnh hưởng đến sự ổn định của đội ngũ, hiệu quả vận hành và chi phí tuyển dụng, đào tạo.
 
-- Những đặc điểm nhân sự và điều kiện làm việc nào có liên quan đến tình trạng nghỉ việc?
-- Nhóm nhân viên nào cần được ưu tiên khi xét đồng thời tỷ lệ và số lượng nghỉ việc?
-- Làm thế nào đánh giá phương án giữ chân, chi phí giả định và sử dụng mô hình dự báo như một nguồn thông tin bổ trợ?
+Dự án tập trung trả lời bốn câu hỏi:
+
+- Những yếu tố nào có liên quan đến tình trạng nghỉ việc?
+- Nhóm nhân viên nào cần ưu tiên khi xét đồng thời tỷ lệ và số lượng nghỉ việc?
+- Doanh nghiệp nên thử nghiệm những giải pháp giữ chân nào?
+- Việc giảm tỷ lệ nghỉ việc có thể mang lại giá trị tài chính như thế nào?
+
+**Mục tiêu:** Chuyển dữ liệu nhân sự thành insight nghiệp vụ, xác định nhóm cần quan tâm, đề xuất chiến lược giữ chân và đánh giá kịch bản can thiệp.
 
 ## 3. Công cụ và dữ liệu
 
