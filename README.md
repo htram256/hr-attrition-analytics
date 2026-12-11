@@ -30,11 +30,16 @@ An end-to-end HR analytics case study integrating employee, survey and attendanc
 
 ## 2. Business problem
 
-Employee turnover can disrupt operations and create recruitment and training costs. The case study focuses on three management questions:
+In this fictional case study, company XYZ has **4,410 employee profiles**, including **711 recorded exits (16.12%)**. Employee turnover can disrupt workforce stability and operations, while increasing recruitment and training costs.
 
-- Which workforce characteristics and working conditions are associated with attrition?
-- Which employee segments deserve priority when considering both exit rates and exit counts?
-- How can retention initiatives and hypothetical costs be evaluated, with predictive modelling as supporting evidence?
+The analysis addresses four business questions:
+
+- Which factors are associated with employee attrition?
+- Which employee segments should be prioritized based on both exit rates and exit counts?
+- Which retention initiatives should management test?
+- What potential financial value could a reduction in attrition generate?
+
+**Objective:** Translate HR data into actionable business insights, identify priority segments, propose retention strategies and evaluate intervention scenarios.
 
 ## 3. Tools and data
 
