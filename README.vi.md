@@ -11,7 +11,7 @@
 - [4. Chuẩn bị dữ liệu](#4-chuẩn-bị-dữ-liệu)
 - [5. Dashboard và kết quả phân tích](#5-dashboard-và-kết-quả-phân-tích)
 - [6. Phân tích dự báo](#6-phân-tích-dự-báo)
-- [7. Cấu trúc dự án và hướng dẫn chạy](#7-cấu-trúc-dự-án-và-hướng-dẫn-chạy)
+- [7. Cấu trúc dự án](#7-cấu-trúc-dự-án)
 - [8. Kết luận](#8-kết-luận)
 
 ---
@@ -129,7 +129,7 @@ Tập kiểm thử độc lập gồm **883 hồ sơ và 125 trường hợp ngh
 
 Random Forest được chọn theo CV AP; HistGradientBoosting có Test AP cao nhất, còn Logistic Regression có Recall cao hơn tại ngưỡng đã nêu. Kết quả dự báo ở mức vừa phải, chỉ phục vụ nghiên cứu khám phá, không dùng để quyết định việc làm của từng cá nhân.
 
-## 7. Cấu trúc dự án và hướng dẫn chạy
+## 7. Cấu trúc dự án
 
 | Thư mục | Nội dung |
 | --- | --- |
@@ -140,15 +140,7 @@ Random Forest được chọn theo CV AP; HistGradientBoosting có Test AP cao n
 | [power-bi/](power-bi/) | Báo cáo PBIX và PDF |
 | [screenshots/](screenshots/) | Sáu ảnh dashboard |
 
-Mở PBIX bằng Power BI Desktop. Giải nén hai tệp chấm công về tên CSV gốc trước khi chạy.
-
-```bash
-pip install -r requirements.txt
-python src/analyze.py --server "<SQL Server instance>"
-python src/business.py --verify-raw
-```
-
-SQL Server cần ODBC Driver 18 và Windows Authentication phù hợp. Có thể dùng Pandas với `python src/analyze.py --local`. Script xây dựng Power BI cần cấu trúc PBIP gốc. Các tệp SQL, Python và kết quả phân tích hiện công bố vẫn là bản tham chiếu theo đơn vị tiền tệ nguồn.
+Báo cáo được xây dựng bằng Power BI Desktop, kết hợp SQL Server và Python để tích hợp, xử lý và phân tích dữ liệu.
 
 ## 8. Kết luận
 
