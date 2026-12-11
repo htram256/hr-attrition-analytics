@@ -19,6 +19,11 @@ COHORTS = {
     "R&D + early tenure": {"department": "Research & Development", "tenure": "0–1"},
 }
 MIN_SAMPLE = 50
+# Fixed reporting assumption. MonthlyIncome stays in INR in the source snapshot and ML.
+VND_PER_INR = 300
+PAY_BAND_EDGES_VND = [0, 35000 * VND_PER_INR, 65000 * VND_PER_INR,
+                      100000 * VND_PER_INR, float("inf")]
+PAY_BAND_LABELS_VND = ["<10.5m VND", "10.5–<19.5m VND", "19.5–<30m VND", "30m+ VND"]
 FAMILIES = {
     "Age × job role": ("age", "role"),
     "Commute × travel": ("commute", "travel"),
@@ -44,6 +49,7 @@ def business_fields(frame):
     }
     for field, source in direct.items():
         fields[field] = frame[source]
+    fields["monthly_income"] *= VND_PER_INR
     fields["hours"] = fields.hours.replace("Thiếu dữ liệu", "Missing")
     fields["travel"] = frame.BusinessTravel.map({
         "Travel_Frequently": "Frequent travel", "Travel_Rarely": "Occasional travel",
@@ -51,15 +57,14 @@ def business_fields(frame):
     }).fillna("Missing")
     groups = {
         "commute": ("DistanceFromHome", [0, 5, 10, 20, float("inf")], ["0–4 km", "5–9 km", "10–19 km", "20+ km"]),
-        "pay": ("MonthlyIncome", [0, 35000, 65000, 100000, float("inf")],
-                ["<35k INR", "35–<65k INR", "65–<100k INR", "100k+ INR"]),
+        "pay": ("monthly_income", PAY_BAND_EDGES_VND, PAY_BAND_LABELS_VND),
         "hike": ("PercentSalaryHike", [0, 15, 20, float("inf")], ["<15%", "15–19%", "20%+"]),
         "promotion": ("YearsSinceLastPromotion", [0, 1, 3, 6, float("inf")], ["0 years", "1–2 years", "3–5 years", "6+ years"]),
         "training": ("TrainingTimesLastYear", [0, 1, 3, 5, float("inf")], ["0", "1–2", "3–4", "5+"]),
         "manager": ("YearsWithCurrManager", [0, 1, 3, 6, float("inf")], ["0 years", "1–2 years", "3–5 years", "6+ years"]),
     }
     for name, (source, edges, labels) in groups.items():
-        fields[name] = band(frame[source], edges, labels)
+        fields[name] = band(fields.monthly_income if name == "pay" else frame[source], edges, labels)
     scale = {1: "1 · Low", 2: "2 · Medium", 3: "3 · High", 4: "4 · Very high"}
     for key, col in {"job_sat": "JobSatisfaction", "env_sat": "EnvironmentSatisfaction",
                      "involvement": "JobInvolvement"}.items():

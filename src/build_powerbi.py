@@ -372,7 +372,8 @@ def create_report():
     kpis = [("♟", "Total Employees"), ("↗", "Attrition Count"), ("◉", "Attrition Rate"),
             ("✓", "Retained Employees"), ("◷", "Average Tenure"), ("¤", "Average Monthly Income")]
     for i, (icon, key) in enumerate(kpis):
-        p.card("kpi_"+str(i), measure(key), f"{icon}  {key}", (230+i*226, scope_y, 218, 112),
+        label = f"{key} (VND)" if key == "Average Monthly Income" else key
+        p.card("kpi_"+str(i), measure(key), f"{icon}  {label}", (230+i*226, scope_y, 218, 112),
                emphasis=key in ("Attrition Count", "Attrition Rate"))
     p.visual("mix", "donutChart", (230, 320, 302, 208),
              {"Category": [column("gender")], "Y": [count], "Tooltips": [leavers, rate, measure("Gap vs Company")]},
@@ -397,7 +398,7 @@ def create_report():
     p = Page(3, "Does the pay pattern hold within job level and promotion history?",
              (*dept, ("Job Level", "level", HR), ("Years since promotion", "promotion", HR)))
     p.scope(width=570)
-    p.rate("income", "Monthly income · compare using level and promotion filters", "pay", (230, scope_y, 788, 245))
+    p.rate("income", "Monthly income (VND) · compare using level and promotion filters", "pay", (230, scope_y, 788, 245))
     p.visual("role_mix", "treemap", (1033, scope_y, 545, 245),
              {"Group": [column("role")], "Values": [count], "Tooltips": [rate, leavers, measure("Gap vs Company")]},
              "Workforce mix by job role")
@@ -405,7 +406,7 @@ def create_report():
     p.rate("promotion", "Attrition by time since promotion", "promotion", tile(1, 453, 300))
     p.matrix("hike_training", "Salary hike × training sessions last year · * fewer than 50 profiles",
              "hike", "training", tile(2, 453, 300))
-    p.insight(f"Full sample · Level 2, INR 100k+, 0 years since promotion: "
+    p.insight(f"Full sample · Level 2, 30m+ VND, 0 years since promotion: "
               f"{cohort(leading('Pay × job level × promotion history'))}. Hike <15%, 1–2 sessions: "
               f"{cohort(leading('Hike × training'))}. Audit role mix before changing policy.")
 
@@ -498,18 +499,18 @@ def create_report():
     p = Page(7, "What would a relative reduction be worth under explicit planning assumptions?", dept)
     p.text("scenario_help", "SCENARIO ASSUMPTIONS  ·  Relative reduction × observed exits", (230, 116, 1048, 60), 16, BLUE, True)
     parameters = [("Relative reduction (default 10%)", "Reduction", REDUCTION),
-                  ("Cost per exit (default INR 100k)", "Cost per Exit", COST),
-                  ("Program budget (default INR 3m)", "Budget", BUDGET)]
+                  ("Cost per exit (default 30m VND)", "Cost per Exit", COST),
+                  ("Program budget (default 900m VND)", "Budget", BUDGET)]
     for i, (label, field, entity) in enumerate(parameters):
         p.slicer("parameter_"+str(i), label, column(field, entity), tile(i, scope_y, 77), single=True)
     cards = [("Observed attrition rate", "Attrition Rate"), ("Simulated attrition rate", "Simulated Attrition Rate"),
-             ("Expected exits avoided", "Expected Exits Avoided"), ("Gross avoided cost · INR", "Gross Value INR Millions"),
-             ("Net scenario value · INR", "Net Value INR Millions")]
+             ("Expected exits avoided", "Expected Exits Avoided"), ("Gross avoided cost · VND", "Gross Value VND Millions"),
+             ("Net scenario value · VND", "Net Value VND Millions")]
     for i, (label, key) in enumerate(cards):
         p.card("scenario_"+str(i), measure(key), label, (230+i*272, 287, 260, 115), i == 0)
     p.card("observed_baseline", measure("Attrition Count"), measure("Scenario Title"), (230, 419, 440, 98))
     p.text("definition", "ASSUMPTIONS ONLY\nExpected avoided exits can be fractional. Gross value = exits avoided × cost per exit. "
-           "Net value = gross value − program budget. Figures use INR planning assumptions.",
+           "Net value = gross value − program budget. Planning values use 1 INR = 300 VND (fixed).",
            (684, 419, 894, 98), 14, INK, background=ICE)
     p.visual("scenario_gauge", "gauge", pair(0, 534, 217),
              {"Y": [measure("Simulated Attrition Rate")], "TargetValue": [measure("Attrition Rate")]},

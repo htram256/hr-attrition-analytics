@@ -5,7 +5,7 @@ import zlib
 
 import pandas as pd
 
-from business import MIN_SAMPLE, business_fields, cohort_definitions
+from business import MIN_SAMPLE, PAY_BAND_LABELS_VND, VND_PER_INR, business_fields, cohort_definitions
 from integrate import RESULTS, ROOT
 
 MODEL = ROOT / "HR.SemanticModel" / "definition"
@@ -15,7 +15,7 @@ ACTIONS = "Retention Actions"
 FIELDS = {
     "department": "Department", "role": "Job Role", "age": "Age Band", "gender": "Gender",
     "tenure": "Tenure Band", "hours": "Working Hours Band", "level": "Job Level",
-    "monthly_income": "Income INR", "tenure_years": "Tenure Years",
+    "monthly_income": "Income VND", "tenure_years": "Tenure Years",
     "recorded_hours": "Hours Recorded", "leaver": "Attrition Flag", "rating": "Performance Rating",
     "travel": "Business Travel", "commute": "Distance Band", "pay": "Income Band",
     "hike": "Salary Hike Band", "promotion": "Years Since Promotion", "training": "Training Frequency",
@@ -26,17 +26,17 @@ ORDERS = {
     "tenure": ["0–1", "2–4", "5–9", "10+"],
     "hours": ["<7 h", "7–<8 h", "8–<9 h", "9+ h", "Missing"],
     "commute": ["0–4 km", "5–9 km", "10–19 km", "20+ km", "Missing"],
-    "pay": ["<35k INR", "35–<65k INR", "65–<100k INR", "100k+ INR", "Missing"],
+    "pay": [*PAY_BAND_LABELS_VND, "Missing"],
     "hike": ["<15%", "15–19%", "20%+", "Missing"],
 }
-RAW = ("Income INR", "Tenure Years", "Hours Recorded", "Attrition Flag")
+RAW = ("Income VND", "Tenure Years", "Hours Recorded", "Attrition Flag")
 MEASURES = {
     "Total Employees": ("COUNTROWS(Workforce)", "#,0"),
     "Attrition Count": ("SUM(Workforce[Attrition Flag])", "#,0"),
     "Attrition Rate": ("DIVIDE([Attrition Count], [Total Employees])", "0.00%"),
     "Retained Employees": ("[Total Employees] - [Attrition Count]", "#,0"),
     "Average Tenure": ("AVERAGE(Workforce[Tenure Years])", '0.0 "years"'),
-    "Average Monthly Income": ("AVERAGE(Workforce[Income INR])", '"INR " #,0'),
+    "Average Monthly Income": ("AVERAGE(Workforce[Income VND])", '"VND " #,0'),
     "Average Recorded Hours": ("AVERAGE(Workforce[Hours Recorded])", '0.00 "h"'),
     "Company Attrition Rate": ("CALCULATE([Attrition Rate], REMOVEFILTERS(Workforce))", "0.00%"),
     "Gap vs Company": ("100 * ([Attrition Rate] - [Company Attrition Rate])", '+0.0" pp";-0.0" pp";0.0" pp"'),
@@ -49,14 +49,14 @@ MEASURES = {
     "Cohort Title": ('"Priority cohorts · " & [Scope]', None),
     "Scenario Title": ('"Observed baseline · " & [Scope]', None),
     "Scenario Reduction": ("SELECTEDVALUE('Relative Reduction'[Reduction], 0.10)", "0%"),
-    "Scenario Replacement": ("SELECTEDVALUE('Replacement Cost'[Cost per Exit], 100000)", '"INR " #,0'),
-    "Scenario Budget": ("SELECTEDVALUE('Program Budget'[Budget], 3000000)", '"INR " #,0'),
+    "Scenario Replacement": (f"SELECTEDVALUE('Replacement Cost'[Cost per Exit], {100000 * VND_PER_INR})", '"VND " #,0'),
+    "Scenario Budget": (f"SELECTEDVALUE('Program Budget'[Budget], {3000000 * VND_PER_INR})", '"VND " #,0'),
     "Simulated Attrition Rate": ("[Attrition Rate] * (1 - [Scenario Reduction])", "0.00%"),
     "Expected Exits Avoided": ("[Attrition Count] * [Scenario Reduction]", "0.0"),
-    "Gross Avoided Cost": ("[Expected Exits Avoided] * [Scenario Replacement]", '"INR " #,0'),
-    "Net Scenario Value": ("IF([Total Employees] > 0, [Gross Avoided Cost] - [Scenario Budget])", '"INR " #,0;-"INR " #,0'),
-    "Gross Value INR Millions": ('DIVIDE([Gross Avoided Cost], 1000000)', '0.00"m"'),
-    "Net Value INR Millions": ('DIVIDE([Net Scenario Value], 1000000)', '0.00"m"'),
+    "Gross Avoided Cost": ("[Expected Exits Avoided] * [Scenario Replacement]", '"VND " #,0'),
+    "Net Scenario Value": ("IF([Total Employees] > 0, [Gross Avoided Cost] - [Scenario Budget])", '"VND " #,0;-"VND " #,0'),
+    "Gross Value VND Millions": ('DIVIDE([Gross Avoided Cost], 1000000)', '0.00"m"'),
+    "Net Value VND Millions": ('DIVIDE([Net Scenario Value], 1000000)', '0.00"m"'),
 }
 
 
@@ -82,7 +82,7 @@ def write_table(name, frame, measures=None, hidden=(), ordering=None, formats=No
         if name == REDUCTION or (name == ROC and field == "False Positive Rate"):
             lines.append("\t\tformatString: 0.0%")
         if name in (COST, BUDGET):
-            lines.append('\t\tformatString: "INR " #,0')
+            lines.append('\t\tformatString: "VND " #,0')
         if field in formats:
             lines.append(f"\t\tformatString: {formats[field]}")
         lines += ["\t\tsummarizeBy: none", f"\t\tsourceColumn: {field}"]
@@ -116,7 +116,8 @@ def workforce():
         rank = field + " Order"
         frame[rank] = frame[field].map({value: index for index, value in enumerate(values)}).fillna(len(values)).astype(int)
         ordering[field] = rank
-    write_table(HR, frame, MEASURES, hidden=(*RAW, *ordering.values()), ordering=ordering)
+    write_table(HR, frame, MEASURES, hidden=(*RAW, *ordering.values()), ordering=ordering,
+                formats={FIELDS["monthly_income"]: '"VND " #,0'})
 
 
 def model_results():
@@ -224,8 +225,8 @@ def create_model():
     cohort_table(definitions)
     action_table(definitions)
     write_table(REDUCTION, pd.DataFrame({"Reduction": [i / 100 for i in range(0, 31, 5)]}))
-    write_table(COST, pd.DataFrame({"Cost per Exit": range(50000, 250001, 25000)}))
-    write_table(BUDGET, pd.DataFrame({"Budget": range(0, 10000001, 1000000)}))
+    write_table(COST, pd.DataFrame({"Cost per Exit": [amount * VND_PER_INR for amount in range(50000, 250001, 25000)]}))
+    write_table(BUDGET, pd.DataFrame({"Budget": [amount * VND_PER_INR for amount in range(0, 10000001, 1000000)]}))
     model_file = MODEL / "model.tmdl"
     lines = model_file.read_text(encoding="utf-8-sig").splitlines()
     base = "\n".join(line for line in lines if not line.startswith("ref table ")).rstrip()

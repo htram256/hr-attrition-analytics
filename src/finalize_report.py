@@ -70,7 +70,7 @@ def finalize(pages, report, write, literal, fmt, color, schema, navy, blue):
     text(VISIBLE[1], "question", "What does the workforce snapshot show about headcount and attrition?")
     text(VISIBLE[2], "question", "Which travel, workload and compensation patterns warrant follow-up?")
     text(VISIBLE[2], "insights_body", "Full sample: frequent travel with a 0-4 km commute had 102/303 exits (33.7%, +17.5 pp). "
-         "At job level 2, the INR 100k+ band with 0 years since promotion had 33/105 (31.4%, +15.3 pp).")
+         "At job level 2, the 30m+ VND band with 0 years since promotion had 33/105 (31.4%, +15.3 pp).")
     text("strategy", "question", "Which retention pilot should we test, and what would a reduction be worth?")
     text("strategy", "scenario_help", "INSIGHT AND ACTION  |  Observed evidence and pilot priorities")
     replace("strategy", "scenario_help", read(visual("strategy", "scenario_help")), (230, 116, 575, 56))
