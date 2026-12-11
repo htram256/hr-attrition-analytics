@@ -153,3 +153,10 @@ SQL Server cần ODBC Driver 18 và Windows Authentication phù hợp. Có thể
 ## 8. Kết luận
 
 Dự án xác định thâm niên thấp, khối lượng công việc kết hợp công tác và trải nghiệm nhân viên là những hướng cần ưu tiên tìm hiểu. Kết quả giúp chuyển dữ liệu tích hợp thành đề xuất giữ chân có căn cứ, nhưng các mối liên hệ quan sát không chứng minh quan hệ nhân quả. Kịch bản What-if và mô hình dự báo cần được kiểm chứng thực tế trước khi áp dụng.
+
+
+### Quy đổi tiền tệ (VND)
+
+Bản PBIX, PDF và ảnh dashboard mới hiển thị tiền tệ theo VND với tỷ giá minh họa cố định **1 INR = 300 VND**. Dữ liệu nguồn và đầu vào mô hình được giữ nguyên. Thu nhập bình quân khoảng **19,51 triệu VND/tháng**.
+
+Kịch bản What-if mặc định giả định giảm tương đối 10% số lượt nghỉ việc, chi phí 30 triệu VND/lượt và ngân sách 900 triệu VND: dự kiến tránh 71,1 lượt nghỉ việc, chi phí tránh được 2,133 tỷ VND và giá trị ròng 1,233 tỷ VND. Đây là số liệu mô phỏng, không phải khoản tiết kiệm thực tế. Các tệp SQL, Python và kết quả phân tích hiện công bố vẫn là bản tham chiếu INR trước đó, chờ đồng bộ mã nguồn mới.
