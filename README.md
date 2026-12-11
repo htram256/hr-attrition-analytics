@@ -11,7 +11,7 @@
 - [4. Data preparation](#4-data-preparation)
 - [5. Dashboard and business insights](#5-dashboard-and-business-insights)
 - [6. Predictive analytics](#6-predictive-analytics)
-- [7. Repository and reproduction](#7-repository-and-reproduction)
+- [7. Repository structure](#7-repository-structure)
 - [8. Conclusion](#8-conclusion)
 
 ---
@@ -129,7 +129,7 @@ The held-out test set includes **883 profiles and 125 exits**. Grouped splitting
 
 Random Forest is selected by cross-validation AP; HistGradientBoosting performs best on held-out AP, and Logistic Regression provides greater recall at the stated threshold. These moderate results support exploratory analysis, not individual employment decisions.
 
-## 7. Repository and reproduction
+## 7. Repository structure
 
 | Folder | Contents |
 | --- | --- |
@@ -140,15 +140,7 @@ Random Forest is selected by cross-validation AP; HistGradientBoosting performs 
 | [power-bi/](power-bi/) | Final PBIX and PDF |
 | [screenshots/](screenshots/) | Six report screenshots |
 
-Open the PBIX in Power BI Desktop. Extract the two compressed attendance files to their original CSV names before running the scripts.
-
-```bash
-pip install -r requirements.txt
-python src/analyze.py --server "<SQL Server instance>"
-python src/business.py --verify-raw
-```
-
-SQL Server requires ODBC Driver 18 and appropriate Windows Authentication. A Pandas-only option is available with `python src/analyze.py --local`. Power BI build scripts require the original PBIP structure. Published SQL/Python scripts and analytical exports retain the earlier source-currency reference version.
+The report was developed in Power BI Desktop, using SQL Server and Python for data integration, processing and analysis.
 
 ## 8. Conclusion
 
