@@ -72,7 +72,7 @@ Báo cáo gồm sáu trang theo mạch tổng quan → phân tích → đề xu�
 
 ### 5.1 Workforce Overview — Tổng quan nhân sự
 
-Phòng HR có tỷ lệ nghỉ việc quan sát được cao nhất, **30,2% (57/189)**, trong khi R&D có số lượt nghỉ việc cao nhất (**453**). Do đó, cần xem xét đồng thời tỷ lệ và số lượng nghỉ việc khi xác định ưu tiên. Hình tổng quan được trình bày ở mục 1.
+Phòng HR có tỷ lệ nghỉ việc quan sát được cao nhất, **30,2% (57/189)**, trong khi R&D có số lượt nghỉ việc cao nhất (**453**). Do đó, cần xem xét đồng thời tỷ lệ và số lượng nghỉ việc khi xác định ưu tiên. Hình tổng quan được trình bày ở mục 1. Thu nhập bình quân khoảng **19,51 triệu VND/tháng**.
 
 ### 5.2 Attrition Drivers — Các yếu tố liên quan
 
@@ -110,7 +110,7 @@ Phân tích kết hợp cho thấy sự khác biệt giữa các nhóm, nhưng k
 | Giờ làm dài kết hợp công tác thường xuyên | Rà soát phân bổ khối lượng công việc và lịch công tác |
 | Hài lòng thấp về công việc và môi trường | Thu thập phản hồi để xác định vấn đề cụ thể |
 
-What-if mô phỏng mức giảm nghỉ việc, chi phí mỗi lượt nghỉ và ngân sách can thiệp. Khoản tiết kiệm ước tính là kết quả giả định, không phải hiệu quả tài chính đã đạt được.
+What-if mô phỏng mức giảm nghỉ việc, chi phí mỗi lượt nghỉ và ngân sách can thiệp. Kịch bản mặc định giả định giảm tương đối 10% số lượt nghỉ việc, chi phí 30 triệu VND/lượt và ngân sách 900 triệu VND: dự kiến tránh 71,1 lượt nghỉ việc, chi phí tránh được 2,133 tỷ VND và giá trị ròng 1,233 tỷ VND. Khoản tiết kiệm ước tính là kết quả giả định, không phải hiệu quả tài chính đã đạt được.
 
 ## 6. Phân tích dự báo
 
@@ -148,15 +148,8 @@ python src/analyze.py --server "<SQL Server instance>"
 python src/business.py --verify-raw
 ```
 
-SQL Server cần ODBC Driver 18 và Windows Authentication phù hợp. Có thể dùng Pandas với `python src/analyze.py --local`. Script xây dựng Power BI cần cấu trúc PBIP gốc.
+SQL Server cần ODBC Driver 18 và Windows Authentication phù hợp. Có thể dùng Pandas với `python src/analyze.py --local`. Script xây dựng Power BI cần cấu trúc PBIP gốc. Các tệp SQL, Python và kết quả phân tích hiện công bố vẫn là bản tham chiếu theo đơn vị tiền tệ nguồn.
 
 ## 8. Kết luận
 
 Dự án xác định thâm niên thấp, khối lượng công việc kết hợp công tác và trải nghiệm nhân viên là những hướng cần ưu tiên tìm hiểu. Kết quả giúp chuyển dữ liệu tích hợp thành đề xuất giữ chân có căn cứ, nhưng các mối liên hệ quan sát không chứng minh quan hệ nhân quả. Kịch bản What-if và mô hình dự báo cần được kiểm chứng thực tế trước khi áp dụng.
-
-
-### Quy đổi tiền tệ (VND)
-
-Bản PBIX, PDF và ảnh dashboard mới hiển thị tiền tệ theo VND với tỷ giá minh họa cố định **1 INR = 300 VND**. Dữ liệu nguồn và đầu vào mô hình được giữ nguyên. Thu nhập bình quân khoảng **19,51 triệu VND/tháng**.
-
-Kịch bản What-if mặc định giả định giảm tương đối 10% số lượt nghỉ việc, chi phí 30 triệu VND/lượt và ngân sách 900 triệu VND: dự kiến tránh 71,1 lượt nghỉ việc, chi phí tránh được 2,133 tỷ VND và giá trị ròng 1,233 tỷ VND. Đây là số liệu mô phỏng, không phải khoản tiết kiệm thực tế. Các tệp SQL, Python và kết quả phân tích hiện công bố vẫn là bản tham chiếu INR trước đó, chờ đồng bộ mã nguồn mới.
