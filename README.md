@@ -30,7 +30,7 @@ An end-to-end HR analytics case study integrating employee, survey and attendanc
 
 ## 2. Business problem
 
-In this fictional case study, company XYZ has **4,410 employee profiles**, including **711 recorded exits (16.12%)**. Employee turnover can disrupt workforce stability and operations, while increasing recruitment and training costs.
+The HR dataset for company XYZ includes **4,410 employee profiles**, including **711 recorded exits (16.12%)**. Employee turnover can disrupt workforce stability and operations, while increasing recruitment and training costs.
 
 The analysis addresses four business questions:
 
